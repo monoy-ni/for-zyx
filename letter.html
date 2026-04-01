@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文章标题｜你的名字</title>
+  <meta name="description" content="这是一篇发布在 GitHub Pages 上的单页文章。" />
+  <style>
+    :root {
+      --bg: #fffaf8;
+      --card: rgba(255,255,255,0.88);
+      --text: #2b2b2b;
+      --sub: #6b6b6b;
+      --line: #eedfda;
+      --accent: #ef8f9c;
+      --accent2: #f6b089;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+      --radius: 22px;
+      --max: 860px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(239,143,156,.20), transparent 30%),
+        radial-gradient(circle at top right, rgba(246,176,137,.18), transparent 28%),
+        linear-gradient(180deg, #fff8f6 0%, #fffdfc 100%);
+      line-height: 1.9;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 72px 0 28px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.7);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      border-radius: calc(var(--radius) + 6px);
+      padding: 42px 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #8a5661;
+      background: linear-gradient(90deg, rgba(239,143,156,.16), rgba(246,176,137,.16));
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.2;
+      letter-spacing: .5px;
+    }
+
+    .meta {
+      color: var(--sub);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #4d4d4d;
+      margin-top: 18px;
+    }
+
+    .article {
+      padding: 18px 0 70px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.78);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+    }
+
+    h2 {
+      margin: 38px 0 14px;
+      font-size: 26px;
+      position: relative;
+    }
+
+    h2:first-child { margin-top: 0; }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 4px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    p {
+      margin: 16px 0;
+      font-size: 17px;
+    }
+
+    blockquote {
+      margin: 24px 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      background: rgba(239,143,156,.08);
+      border-radius: 12px;
+      color: #5a4b4b;
+    }
+
+    img.cover {
+      width: 100%;
+      border-radius: 18px;
+      margin: 20px 0 8px;
+      display: block;
+      object-fit: cover;
+      max-height: 420px;
+      border: 1px solid var(--line);
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 34px 0;
+    }
+
+    .footer {
+      padding: 8px 0 42px;
+      color: var(--sub);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(239,143,156,.28);
+      font-size: 14px;
+    }
+
+    a {
+      color: #c86879;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 42px; }
+      .hero-card, .card { padding: 24px 18px; }
+      p { font-size: 16px; }
+      .lead { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="tag">单页文章 · GitHub Pages</div>
+        <h1>这里写你的文章标题</h1>
+        <div class="meta">作者：你的名字 · 2026-04-01 · 阅读约 5 分钟</div>
+        <p class="lead">
+          这里放文章导语。用两三句话说明这篇文章想讲什么，让读者一眼就知道内容和情绪。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="article">
+    <div class="wrap">
+      <article class="card">
+        <img
+          class="cover"
+          src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80"
+          alt="文章封面图"
+        />
+
+        <h2>第一部分：开头</h2>
+        <p>
+          这是正文示例。你可以把这整个页面当成一篇完整文章来写，不需要复杂框架，
+          只要修改标题、作者、时间、封面图和正文，就能立刻发布。
+        </p>
+        <p>
+          对于单页文章来说，这种结构已经足够了：一个醒目的头图区域、清晰的标题和摘要、
+          再加上排版舒服的正文内容，就可以形成很完整的阅读体验。
+        </p>
+
+        <blockquote>
+          这里可以放一句你最想强调的话，或者一段很适合被单独拎出来展示的句子。
+        </blockquote>
+
+        <h2>第二部分：正文展开</h2>
+        <p>
+          你可以继续分段写内容。每个小节用一个二级标题，读起来会很清楚。
+          如果是偏个人表达的文章，建议多用短段落；如果是偏说明性的文章，
+          可以多用小标题和引用块来增强层次感。
+        </p>
+        <p>
+          这个模板默认是温柔、简洁、偏杂志风的样式。如果你想做成更像博客、
+          更像情书、或者更像古风文章页，也可以继续改颜色和字体风格。
+        </p>
+
+        <hr />
+
+        <h2>第三部分：结尾</h2>
+        <p>
+          最后的结尾可以回收主题，或者留一句有余味的话。单页文章最重要的不是功能多，
+          而是视觉干净、结构明确、读起来舒服。
+        </p>
+        <p>
+          你也可以在这里放联系方式、署名、或者跳转到你的 GitHub 主页。
+        </p>
+      </article>
+
+      <div class="footer">
+        © 2026 你的名字 · Built with GitHub Pages
+      </div>
+    </div>
+  </main>
+
+  <button class="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+    回到顶部
+  </button>
+</body>
+</html>
