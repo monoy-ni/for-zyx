@@ -3,190 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>文章标题｜你的名字</title>
-  <meta name="description" content="这是一篇发布在 GitHub Pages 上的单页文章。" />
+  <title>致亲爱的你｜一封特别的信</title>
+  <meta name="description" content="一封写给你的情书" />
   <style>
     :root {
-      --bg: #fffaf8;
-      --card: rgba(255,255,255,0.88);
-      --text: #2b2b2b;
-      --sub: #6b6b6b;
-      --line: #eedfda;
-      --accent: #ef8f9c;
-      --accent2: #f6b089;
-      --shadow: 0 12px 30px rgba(0,0,0,.08);
-      --radius: 22px;
+      --bg: #fff8f5;
+      --bg-soft: #fff1ea;
+      --card: rgba(255, 255, 255, 0.9);
+      --ink: #56463e;
+      --sub: #8b756e;
+      --pink: #f3b0ba;
+      --orange: #f6c19a;
+      --gold: #d9b77a;
+      --line: rgba(217, 183, 122, 0.32);
+      --shadow: 0 16px 42px rgba(184, 123, 104, 0.14);
+      --radius: 26px;
       --max: 860px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--text);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(239,143,156,.20), transparent 30%),
-        radial-gradient(circle at top right, rgba(246,176,137,.18), transparent 28%),
-        linear-gradient(180deg, #fff8f6 0%, #fffdfc 100%);
-      line-height: 1.9;
+        radial-gradient(circle at 8% 6%, rgba(243,176,186,.22), transparent 28%),
+        radial-gradient(circle at 94% 2%, rgba(246,193,154,.2), transparent 32%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      line-height: 1.95;
+    }
+
+    .frame {
+      position: fixed;
+      inset: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      pointer-events: none;
+      opacity: .9;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(217, 183, 122, 0.2);
+      border-radius: 12px;
     }
 
     .wrap {
-      width: min(var(--max), calc(100% - 32px));
+      width: min(var(--max), calc(100% - 28px));
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .hero {
-      padding: 72px 0 28px;
+      padding: 68px 0 24px;
     }
 
     .hero-card {
+      border-radius: calc(var(--radius) + 4px);
       background: var(--card);
-      border: 1px solid rgba(255,255,255,.7);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: var(--shadow);
-      border-radius: calc(var(--radius) + 6px);
-      padding: 42px 30px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      text-align: center;
+      animation: rise-in .8s ease-out both;
     }
 
     .tag {
-      display: inline-block;
-      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 14px;
       border-radius: 999px;
       font-size: 13px;
-      color: #8a5661;
-      background: linear-gradient(90deg, rgba(239,143,156,.16), rgba(246,176,137,.16));
-      margin-bottom: 16px;
+      color: #9f6262;
+      background: linear-gradient(135deg, rgba(243,176,186,.24), rgba(246,193,154,.24));
+      letter-spacing: 1px;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.2;
-      letter-spacing: .5px;
+      margin: 16px 0 10px;
+      font-family: "STKaiti", "KaiTi", "SimSun", serif;
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 500;
+      letter-spacing: 2px;
+      line-height: 1.24;
     }
 
     .meta {
       color: var(--sub);
-      font-size: 15px;
-      margin-bottom: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
     }
 
     .lead {
+      margin: 0 auto;
+      max-width: 640px;
+      color: #6e5c56;
       font-size: 18px;
-      color: #4d4d4d;
-      margin-top: 18px;
     }
 
     .article {
-      padding: 18px 0 70px;
+      padding: 10px 0 72px;
     }
 
-    .card {
+    .section {
       background: var(--card);
-      border: 1px solid rgba(255,255,255,.78);
-      backdrop-filter: blur(8px);
-      box-shadow: var(--shadow);
       border-radius: var(--radius);
-      padding: 34px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 34px 26px;
+      margin-top: 22px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     h2 {
-      margin: 38px 0 14px;
-      font-size: 26px;
-      position: relative;
+      margin: 0 0 14px;
+      text-align: center;
+      font-family: "STKaiti", "KaiTi", "SimSun", serif;
+      font-size: clamp(26px, 4.6vw, 32px);
+      font-weight: 500;
+      color: #a16565;
+      letter-spacing: 1px;
     }
 
-    h2:first-child { margin-top: 0; }
-
-    h2::after {
-      content: "";
-      display: block;
-      width: 64px;
-      height: 4px;
-      margin-top: 10px;
+    .subline {
+      width: 76px;
+      height: 3px;
+      margin: 0 auto 18px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      background: linear-gradient(90deg, var(--pink), var(--orange));
+      opacity: .8;
     }
 
     p {
-      margin: 16px 0;
+      margin: 14px 0;
       font-size: 17px;
+      text-align: justify;
+      text-indent: 2em;
+      color: #5f4f48;
     }
 
     blockquote {
-      margin: 24px 0;
-      padding: 18px 20px;
-      border-left: 4px solid var(--accent);
-      background: rgba(239,143,156,.08);
-      border-radius: 12px;
-      color: #5a4b4b;
+      margin: 22px 0 6px;
+      padding: 16px 16px;
+      text-align: center;
+      font-family: "STKaiti", "KaiTi", "SimSun", serif;
+      font-size: 21px;
+      color: #8b5959;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(243,176,186,.14), rgba(246,193,154,.12));
     }
 
-    img.cover {
-      width: 100%;
-      border-radius: 18px;
-      margin: 20px 0 8px;
-      display: block;
-      object-fit: cover;
-      max-height: 420px;
-      border: 1px solid var(--line);
+    .illustration {
+      margin: 20px 0 10px;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(217, 183, 122, 0.55);
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(145deg, rgba(243,176,186,.09), rgba(246,193,154,.09)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.22) 8px, rgba(255,255,255,.08) 8px, rgba(255,255,255,.08) 16px);
+      transition: transform .4s ease, box-shadow .4s ease;
     }
 
-    hr {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 34px 0;
+    .illustration:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(193, 133, 114, 0.14);
+    }
+
+    .illustration span {
+      color: #9d7670;
+      font-size: 15px;
+      letter-spacing: .5px;
+    }
+
+    .ending {
+      text-align: center;
+      margin-top: 26px;
+      color: #7c6660;
+    }
+
+    .ending p {
+      text-indent: 0;
+      margin: 6px 0;
+      text-align: center;
+    }
+
+    .sign {
+      margin-top: 18px;
+      font-size: 26px;
+      font-family: "STKaiti", "KaiTi", "SimSun", serif;
+      color: #a66666;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #9a8881;
+      margin-top: 8px;
     }
 
     .footer {
-      padding: 8px 0 42px;
-      color: var(--sub);
-      font-size: 14px;
+      margin-top: 24px;
+      padding: 8px 0 18px;
       text-align: center;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 28px;
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      box-shadow: 0 8px 20px rgba(243,176,186,.35);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .home-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(243,176,186,.42);
     }
 
     .top-btn {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
+      width: 42px;
+      height: 42px;
       border: none;
       border-radius: 999px;
-      padding: 12px 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: white;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      box-shadow: 0 8px 18px rgba(243,176,186,.34);
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(239,143,156,.28);
-      font-size: 14px;
+      transition: transform .3s ease;
     }
 
-    a {
-      color: #c86879;
-      text-decoration: none;
-    }
+    .top-btn:hover { transform: translateY(-2px); }
 
-    a:hover {
-      text-decoration: underline;
+    @keyframes rise-in {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 640px) {
-      .hero { padding-top: 42px; }
-      .hero-card, .card { padding: 24px 18px; }
+      .hero { padding-top: 48px; }
+      .hero-card, .section { padding: 24px 18px; }
       p { font-size: 16px; }
       .lead { font-size: 17px; }
+      .illustration { min-height: 200px; }
+      .frame { inset: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-card, .section, .illustration, .home-link, .top-btn { animation: none; transition: none; }
+      .section { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="frame"></div>
   <header class="hero">
     <div class="wrap">
       <div class="hero-card">
-        <div class="tag">单页文章 · GitHub Pages</div>
-        <h1>这里写你的文章标题</h1>
-        <div class="meta">作者：你的名字 · 2026-04-01 · 阅读约 5 分钟</div>
+        <div class="tag">予你一笺温柔</div>
+        <h1>致亲爱的你</h1>
+        <div class="meta">写于今日 · 想念你的一切细节</div>
         <p class="lead">
-          这里放文章导语。用两三句话说明这篇文章想讲什么，让读者一眼就知道内容和情绪。
+          我把想说的话，铺成一页慢慢展开的信。<br>
+          你读到哪里，我的心就走到哪里。
         </p>
       </div>
     </div>
@@ -194,58 +301,76 @@
 
   <main class="article">
     <div class="wrap">
-      <article class="card">
-        <img
-          class="cover"
-          src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80"
-          alt="文章封面图"
-        />
+      <article class="section reveal">
+        <h2>第一幕 · 初见</h2>
+        <div class="subline"></div>
+        <p>那天风很轻，阳光刚好落在你发梢，我站在人群里，却只看见你。后来我常想，或许许多故事从来不是突然开始，而是在某个瞬间悄悄认定了彼此。</p>
+        <p>你笑起来的时候，像春日里最早开的那枝花，不张扬，却让我记了很久。那一刻我明白，原来心动真的会有声音，只是很轻，轻到只有自己听见。</p>
+        <div class="illustration"><span>插图预留 · 初见（可替换为你们第一次合照）</span></div>
+        <blockquote>“一见倾心，再见倾情。”</blockquote>
+      </article>
 
-        <h2>第一部分：开头</h2>
-        <p>
-          这是正文示例。你可以把这整个页面当成一篇完整文章来写，不需要复杂框架，
-          只要修改标题、作者、时间、封面图和正文，就能立刻发布。
-        </p>
-        <p>
-          对于单页文章来说，这种结构已经足够了：一个醒目的头图区域、清晰的标题和摘要、
-          再加上排版舒服的正文内容，就可以形成很完整的阅读体验。
-        </p>
+      <article class="section reveal">
+        <h2>第二幕 · 日常</h2>
+        <div class="subline"></div>
+        <p>和你在一起之后，平常的日子也都变得可爱。一起走过的路、一起吃过的饭、你随口说出的愿望，我都认真放在心里，像把小小的光装进衣袋里。</p>
+        <p>我喜欢你说话时眼睛亮起来的样子，也喜欢你安静靠在我身边的样子。原来所谓幸福，不是惊天动地，而是你在、我在，时间便也温柔下来。</p>
+        <div class="illustration"><span>插图预留 · 日常（可替换为旅行或生活照片）</span></div>
+        <blockquote>“山有木兮木有枝，心悦君兮君可知。”</blockquote>
+      </article>
 
-        <blockquote>
-          这里可以放一句你最想强调的话，或者一段很适合被单独拎出来展示的句子。
-        </blockquote>
-
-        <h2>第二部分：正文展开</h2>
-        <p>
-          你可以继续分段写内容。每个小节用一个二级标题，读起来会很清楚。
-          如果是偏个人表达的文章，建议多用短段落；如果是偏说明性的文章，
-          可以多用小标题和引用块来增强层次感。
-        </p>
-        <p>
-          这个模板默认是温柔、简洁、偏杂志风的样式。如果你想做成更像博客、
-          更像情书、或者更像古风文章页，也可以继续改颜色和字体风格。
-        </p>
-
-        <hr />
-
-        <h2>第三部分：结尾</h2>
-        <p>
-          最后的结尾可以回收主题，或者留一句有余味的话。单页文章最重要的不是功能多，
-          而是视觉干净、结构明确、读起来舒服。
-        </p>
-        <p>
-          你也可以在这里放联系方式、署名、或者跳转到你的 GitHub 主页。
-        </p>
+      <article class="section reveal">
+        <h2>第三幕 · 未来</h2>
+        <div class="subline"></div>
+        <p>以后还有很长很长的路，我想和你慢慢走。春天看花，夏夜听雨，秋天吹风，冬日围炉。好的日子一起笑，难的时刻一起扛，把每一年都过成我们自己的故事。</p>
+        <p>我会继续记得你的小习惯，记得你的喜好，也记得你偶尔的小脾气。比起承诺很多漂亮的话，我更想把“我会一直在”这件事，认真做给你看。</p>
+        <div class="illustration"><span>插图预留 · 未来（可替换为手绘或愿景图）</span></div>
+        <blockquote>“愿有岁月可回首，且以深情共白头。”</blockquote>
+        <div class="ending">
+          <p>写到这里，纸短情长。</p>
+          <p>愿你每一次回看，都能感受到我今天的心意。</p>
+          <div class="sign">永远爱你的 · 你的名字</div>
+          <div class="date" id="current-date"></div>
+        </div>
       </article>
 
       <div class="footer">
-        © 2026 你的名字 · Built with GitHub Pages
+        <a class="home-link" href="index.html">回到封面</a>
       </div>
     </div>
   </main>
 
-  <button class="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
-    回到顶部
-  </button>
+  <button class="top-btn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+
+  <script>
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      dateElement.textContent = `${y}.${m}.${d}`;
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sections = document.querySelectorAll('.reveal');
+
+    if (reduceMotion) {
+      sections.forEach((item) => item.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      sections.forEach((item) => observer.observe(item));
+    }
+  </script>
 </body>
 </html>
