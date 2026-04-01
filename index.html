@@ -42,6 +42,36 @@
       pointer-events: none;
     }
 
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -12%;
+      width: 12px;
+      height: 16px;
+      background: linear-gradient(145deg, rgba(255,130,168,.94), rgba(255,152,108,.9));
+      border-radius: 70% 40% 65% 45%;
+      transform: rotate(12deg);
+      opacity: .9;
+      animation: petal-fall linear forwards;
+      filter: blur(.2px);
+    }
+
+    .petal::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: rgba(255,255,255,.16);
+      opacity: .45;
+    }
+
     .card {
       width: min(760px, calc(100% - 28px));
       border-radius: 28px;
@@ -53,6 +83,7 @@
       padding: 56px 34px;
       text-align: center;
       position: relative;
+      z-index: 2;
       animation: card-enter .8s ease-out both;
     }
 
@@ -124,12 +155,47 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    @keyframes petal-fall {
+      0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+      14% { opacity: .65; }
+      100% { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        width: calc(100% - 20px);
+        border-radius: 22px;
+        padding: 38px 20px;
+      }
+      .card::before,
+      .card::after {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+      }
+      h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: 1px;
+      }
+      p {
+        font-size: 16px;
+        line-height: 1.85;
+      }
+      .button {
+        width: 100%;
+        max-width: 260px;
+        font-size: 15px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .card, .button { animation: none; transition: none; }
+      .card, .button, .petal { animation: none; transition: none; }
+      #petals { display: none; }
     }
   </style>
 </head>
 <body>
+  <div id="petals"></div>
   <div class="grain"></div>
   <div class="card">
     <div class="seal">启封</div>
@@ -140,5 +206,40 @@
     </p>
     <a class="button" href="letter.html">轻轻打开这封信</a>
   </div>
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      const petalsRoot = document.getElementById('petals');
+      const onMobile = window.matchMedia('(max-width: 700px)').matches;
+      const maxPetals = onMobile ? 10 : 16;
+
+      const spawnPetal = () => {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        const left = Math.random() * 100;
+        const size = 10 + Math.random() * (onMobile ? 4 : 7);
+        const duration = (onMobile ? 10 : 11) + Math.random() * 7;
+        const delay = Math.random() * 3;
+        const drift = `${(Math.random() - 0.5) * (onMobile ? 80 : 130)}px`;
+        const spin = `${(Math.random() - 0.5) * 540}deg`;
+        petal.style.left = `${left}%`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.25}px`;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+        petal.style.setProperty('--drift', drift);
+        petal.style.setProperty('--spin', spin);
+        petalsRoot.appendChild(petal);
+        petal.addEventListener('animationend', () => {
+          petal.remove();
+          spawnPetal();
+        }, { once: true });
+      };
+
+      for (let i = 0; i < maxPetals; i += 1) {
+        setTimeout(spawnPetal, i * 240);
+      }
+    }
+  </script>
 </body>
 </html>

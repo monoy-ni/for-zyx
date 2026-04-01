@@ -35,6 +35,35 @@
       line-height: 1.95;
     }
 
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 13px;
+      height: 16px;
+      border-radius: 68% 38% 62% 45%;
+      background: linear-gradient(140deg, rgba(255,128,166,.92), rgba(255,148,102,.88));
+      opacity: .88;
+      filter: blur(.2px);
+      animation: petal-fall linear forwards;
+    }
+
+    .petal::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: rgba(255,255,255,.16);
+      opacity: .46;
+    }
+
     .frame {
       position: fixed;
       inset: 16px;
@@ -56,7 +85,7 @@
       width: min(var(--max), calc(100% - 28px));
       margin: 0 auto;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .hero {
@@ -267,23 +296,103 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes petal-fall {
+      0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: .58; }
+      100% { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)); opacity: 0; }
+    }
+
     @media (max-width: 640px) {
-      .hero { padding-top: 48px; }
-      .hero-card, .section { padding: 24px 18px; }
-      p { font-size: 16px; }
-      .lead { font-size: 17px; }
-      .illustration { min-height: 200px; }
-      .frame { inset: 8px; }
+      .hero { padding: 44px 0 14px; }
+      .hero-card, .section {
+        padding: 22px 16px;
+        border-radius: 20px;
+      }
+      .tag {
+        font-size: 12px;
+        min-height: 28px;
+      }
+      .meta {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: clamp(30px, 8.3vw, 40px);
+        line-height: 1.22;
+      }
+      h2 {
+        font-size: clamp(24px, 7vw, 30px);
+        margin-bottom: 12px;
+      }
+      .subline {
+        width: 58px;
+        margin-bottom: 14px;
+      }
+      p { font-size: 15px; }
+      .lead {
+        font-size: 16px;
+        line-height: 1.9;
+      }
+      .section {
+        margin-top: 16px;
+      }
+      .illustration {
+        min-height: 160px;
+        border-radius: 12px;
+      }
+      .illustration span {
+        font-size: 13px;
+        padding: 0 10px;
+        text-align: center;
+      }
+      .sign {
+        font-size: 22px;
+      }
+      .frame {
+        inset: 8px;
+        border-radius: 12px;
+      }
+      .frame::before {
+        inset: 5px;
+        border-radius: 8px;
+      }
+      .home-link {
+        min-height: 42px;
+        padding: 0 22px;
+      }
+      .top-btn {
+        width: 40px;
+        height: 40px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .wrap {
+        width: calc(100% - 16px);
+      }
+      .hero-card, .section {
+        padding: 18px 14px;
+      }
+      .frame {
+        display: none;
+      }
+      .footer {
+        margin-top: 16px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-card, .section, .illustration, .home-link, .top-btn { animation: none; transition: none; }
+      .hero-card, .section, .illustration, .home-link, .top-btn, .petal { animation: none; transition: none; }
       .section { opacity: 1; transform: none; }
+      #petals { display: none; }
     }
   </style>
 </head>
 <body>
+  <div id="petals"></div>
   <div class="frame"></div>
   <header class="hero">
     <div class="wrap">
@@ -370,6 +479,37 @@
         { threshold: 0.16 }
       );
       sections.forEach((item) => observer.observe(item));
+
+      const petalsRoot = document.getElementById('petals');
+      const onMobile = window.matchMedia('(max-width: 640px)').matches;
+      const maxPetals = onMobile ? 12 : 18;
+
+      const spawnPetal = () => {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        const left = Math.random() * 100;
+        const size = 10 + Math.random() * (onMobile ? 5 : 8);
+        const duration = (onMobile ? 11 : 12) + Math.random() * 8;
+        const delay = Math.random() * 4;
+        const drift = `${(Math.random() - 0.5) * (onMobile ? 90 : 150)}px`;
+        const spin = `${(Math.random() - 0.5) * 620}deg`;
+        petal.style.left = `${left}%`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.2}px`;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+        petal.style.setProperty('--drift', drift);
+        petal.style.setProperty('--spin', spin);
+        petalsRoot.appendChild(petal);
+        petal.addEventListener('animationend', () => {
+          petal.remove();
+          spawnPetal();
+        }, { once: true });
+      };
+
+      for (let i = 0; i < maxPetals; i += 1) {
+        setTimeout(spawnPetal, i * 260);
+      }
     }
   </script>
 </body>
